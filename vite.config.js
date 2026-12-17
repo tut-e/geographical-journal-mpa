@@ -6,13 +6,13 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: resolve(__dirname, "index.html"), // Hill
-        volcano: resolve(__dirname, "volcano.html"),
-        peninsula: resolve(__dirname, "peninsula.html"),
-        desert: resolve(__dirname, "desert.html"),
-        mountain: resolve(__dirname, "mountain.html"),
-        canyon: resolve(__dirname, "canyon.html"),
-        bay: resolve(__dirname, "bay.html"),
+        main: resolve(import.meta.dirname, "index.html"), // Hill
+        volcano: resolve(import.meta.dirname, "volcano.html"),
+        peninsula: resolve(import.meta.dirname, "peninsula.html"),
+        desert: resolve(import.meta.dirname, "desert.html"),
+        mountain: resolve(import.meta.dirname, "mountain.html"),
+        canyon: resolve(import.meta.dirname, "canyon.html"),
+        bay: resolve(import.meta.dirname, "bay.html"),
       },
     },
   },
