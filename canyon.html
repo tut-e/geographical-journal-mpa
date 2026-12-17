@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canyon — Geographical Journal</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body data-page="canyon">
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1 class="hero__title" data-i18n="hero.title">
+            Discover Beauty around the world
+          </h1>
+          <p class="hero__desc" data-i18n="hero.desc"></p>
+        </div>
+      </section>
+
+      <section class="geo-type">
+        <div class="container">
+          <h2 class="geo-type__heading" data-i18n="common.geoType">
+            Geographical Type
+          </h2>
+          <div class="geo-type__grid">
+            <div class="geo-type__info">
+              <h3 class="geo-type__name" data-i18n="canyon.title">Canyons</h3>
+              <p class="geo-type__text" data-i18n="canyon.intro"></p>
+              <a
+                href="#gallery"
+                class="geo-type__btn"
+                data-i18n="common.learnMore"
+                >Learn More</a
+              >
+            </div>
+            <div class="geo-type__media">
+              <img src="images/canyon-video.jpg" alt="Grand Canyon" />
+              <button
+                class="geo-type__play"
+                type="button"
+                aria-label="Play video"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery" id="gallery">
+        <div class="container">
+          <h2 class="gallery__title" data-i18n="common.gallery">Gallery</h2>
+          <div class="gallery__grid">
+            <div class="gallery__collage">
+              <div class="gallery__item gallery__item--tall">
+                <img src="images/canyon-1.jpg" alt="Canyon 1" loading="lazy" />
+              </div>
+              <div class="gallery__item">
+                <img src="images/canyon-2.jpg" alt="Canyon 2" loading="lazy" />
+              </div>
+              <div class="gallery__item">
+                <img src="images/canyon-3.jpg" alt="Canyon 3" loading="lazy" />
+              </div>
+            </div>
+            <div class="gallery__text">
+              <p data-i18n="canyon.p1"></p>
+              <p data-i18n="canyon.p2"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="banner">
+        <div class="container">
+          <div class="banner__card">
+            <img
+              src="images/canyon-banner.jpg"
+              alt="Canyon banner"
+              loading="lazy"
+            />
+            <div class="banner__content">
+              <h2 class="banner__title" data-i18n="canyon.bannerTitle">
+                Red rock canyon
+              </h2>
+              <p class="banner__subtitle" data-i18n="canyon.bannerSub"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="other">
+        <div class="container">
+          <h2 class="other__title" data-i18n="common.otherGeo">
+            Other Geography
+          </h2>
+          <div class="other__grid">
+            <a href="desert.html" class="other__card">
+              <img src="images/desert-2.jpg" alt="Desert" loading="lazy" />
+              <div class="other__card-content">
+                <h3 class="other__card-title" data-i18n="nav.desert">Desert</h3>
+                <p class="other__card-desc" data-i18n="cards.desertDesc"></p>
+              </div>
+            </a>
+            <a href="mountain.html" class="other__card">
+              <img src="images/mountain-2.jpg" alt="Mountain" loading="lazy" />
+              <div class="other__card-content">
+                <h3 class="other__card-title" data-i18n="nav.mountain">
+                  Mountain
+                </h3>
+                <p class="other__card-desc" data-i18n="cards.mountainDesc"></p>
+              </div>
+            </a>
+            <a href="peninsula.html" class="other__card">
+              <img
+                src="images/peninsula-2.jpg"
+                alt="Peninsula"
+                loading="lazy"
+              />
+              <div class="other__card-content">
+                <h3 class="other__card-title" data-i18n="nav.peninsula">
+                  Peninsula
+                </h3>
+                <p class="other__card-desc" data-i18n="cards.peninsulaDesc"></p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

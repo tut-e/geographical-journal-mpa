@@ -12,144 +12,14 @@
     />
     <script type="module" src="/src/js/main.js"></script>
   </head>
-  <body>
-    <header class="header">
-      <div class="container header__inner">
-        <button
-          class="header__burger"
-          type="button"
-          aria-label="Toggle menu"
-          data-burger
-        >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
-        </button>
-
-        <nav class="header__nav" data-nav>
-          <ul class="header__list">
-            <li>
-              <a
-                href="volcano.html"
-                class="header__link"
-                data-i18n="nav.volcano"
-                >Volcano</a
-              >
-            </li>
-            <li>
-              <a
-                href="peninsula.html"
-                class="header__link"
-                data-i18n="nav.peninsula"
-                >Peninsula</a
-              >
-            </li>
-            <li>
-              <a href="desert.html" class="header__link" data-i18n="nav.desert"
-                >Desert</a
-              >
-            </li>
-            <li>
-              <a
-                href="mountain.html"
-                class="header__link"
-                data-i18n="nav.mountain"
-                >Mountain</a
-              >
-            </li>
-            <li>
-              <a href="canyon.html" class="header__link" data-i18n="nav.canyon"
-                >Canyon</a
-              >
-            </li>
-            <li>
-              <a
-                href="index.html"
-                class="header__link is-active"
-                data-i18n="nav.hill"
-                >Hill</a
-              >
-            </li>
-            <li>
-              <a href="bay.html" class="header__link" data-i18n="nav.bay"
-                >Bay</a
-              >
-            </li>
-          </ul>
-        </nav>
-
-        <div class="header__controls">
-          <button
-            class="header__control-btn"
-            type="button"
-            data-lang-toggle
-            aria-label="Switch language"
-          >
-            RU
-          </button>
-          <button
-            class="header__control-btn header__theme-btn"
-            type="button"
-            data-theme-toggle
-            aria-label="Switch theme"
-          >
-            <svg
-              class="icon-moon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-            </svg>
-            <svg
-              class="icon-sun"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <circle cx="12" cy="12" r="5" />
-              <line x1="12" y1="1" x2="12" y2="3" />
-              <line x1="12" y1="21" x2="12" y2="23" />
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-              <line x1="1" y1="12" x2="3" y2="12" />
-              <line x1="21" y1="12" x2="23" y2="12" />
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
-
+  <body data-page="hill">
     <main>
       <section class="hero">
         <div class="container">
           <h1 class="hero__title" data-i18n="hero.title">
             Discover Beauty around the world
           </h1>
-          <p class="hero__desc" data-i18n="hero.desc">
-            As far as we know, our world is unique in the universe, defined by
-            three elements, Air, Land and Water. Each element has its own
-            special properties and phenomena and is home to myriad lifeforms
-            that have infiltrated every habitat, from the deepest oceans to the
-            tiniest nooks and crannies.
-          </p>
+          <p class="hero__desc" data-i18n="hero.desc"></p>
         </div>
       </section>
 
@@ -161,13 +31,7 @@
           <div class="geo-type__grid">
             <div class="geo-type__info">
               <h3 class="geo-type__name" data-i18n="hill.title">Hills</h3>
-              <p class="geo-type__text" data-i18n="hill.intro">
-                Hills may form through geomorphic phenomena: faulting, erosion
-                of larger landforms such as mountains and movement and
-                deposition of sediment by glaciers (notably moraines and
-                drumlins or by erosion exposing solid rock which then weathers
-                down into a hill).
-              </p>
+              <p class="geo-type__text" data-i18n="hill.intro"></p>
               <a
                 href="#gallery"
                 class="geo-type__btn"
@@ -176,10 +40,7 @@
               >
             </div>
             <div class="geo-type__media">
-              <img
-                src="images/hill-video.jpg"
-                alt="Winding road through green misty hills"
-              />
+              <img src="images/hill-video.jpg" alt="Hills landscape" />
               <button
                 class="geo-type__play"
                 type="button"
@@ -205,43 +66,18 @@
           <div class="gallery__grid">
             <div class="gallery__collage">
               <div class="gallery__item gallery__item--tall">
-                <img
-                  src="images/hill-1.jpg"
-                  alt="Lake reflection near hills at sunset"
-                  loading="lazy"
-                />
+                <img src="images/hill-1.jpg" alt="Hill 1" loading="lazy" />
               </div>
               <div class="gallery__item">
-                <img
-                  src="images/hill-2.jpg"
-                  alt="Purple mountain ridges at dusk"
-                  loading="lazy"
-                />
+                <img src="images/hill-2.jpg" alt="Hill 2" loading="lazy" />
               </div>
               <div class="gallery__item">
-                <img
-                  src="images/hill-3.jpg"
-                  alt="Misty green rolling hills in morning light"
-                  loading="lazy"
-                />
+                <img src="images/hill-3.jpg" alt="Hill 3" loading="lazy" />
               </div>
             </div>
             <div class="gallery__text">
-              <p data-i18n="hill.p1">
-                Hills are landforms that rise above the surrounding terrain and
-                have relatively confined summits but are generally understood to
-                be smaller than mountains. There is no formal distinction
-                between the two.
-              </p>
-              <p data-i18n="hill.p2">
-                Hills may form through geomorphic phenomena: faulting, erosion
-                of larger landforms such as mountains and movement and
-                deposition of sediment by glaciers (notably moraines and
-                drumlins or by erosion exposing solid rock which then weathers
-                down into a hill). The rounded peaks of hills results from the
-                diffusive movement of soil and regolith covering the hill, a
-                process known as downhill creep.
-              </p>
+              <p data-i18n="hill.p1"></p>
+              <p data-i18n="hill.p2"></p>
             </div>
           </div>
         </div>
@@ -252,16 +88,14 @@
           <div class="banner__card">
             <img
               src="images/hill-banner.jpg"
-              alt="Panoramic view of brown and green hills"
+              alt="Hill banner"
               loading="lazy"
             />
             <div class="banner__content">
               <h2 class="banner__title" data-i18n="hill.bannerTitle">
                 Hill view
               </h2>
-              <p class="banner__subtitle" data-i18n="hill.bannerSub">
-                Brown and Green Mountain View
-              </p>
+              <p class="banner__subtitle" data-i18n="hill.bannerSub"></p>
             </div>
           </div>
         </div>
@@ -274,59 +108,35 @@
           </h2>
           <div class="other__grid">
             <a href="desert.html" class="other__card">
-              <img
-                src="images/desert-2.jpg"
-                alt="Sand dunes in desert"
-                loading="lazy"
-              />
+              <img src="images/desert-2.jpg" alt="Desert" loading="lazy" />
               <div class="other__card-content">
                 <h3 class="other__card-title" data-i18n="nav.desert">Desert</h3>
-                <p class="other__card-desc" data-i18n="cards.desertDesc">
-                  Area of land that receives no more than 25 centimeters (10
-                  inches) of precipitation a year
-                </p>
+                <p class="other__card-desc" data-i18n="cards.desertDesc"></p>
               </div>
             </a>
-
             <a href="canyon.html" class="other__card">
-              <img
-                src="images/canyon-1.jpg"
-                alt="Red sandstone slot canyon"
-                loading="lazy"
-              />
+              <img src="images/canyon-1.jpg" alt="Canyon" loading="lazy" />
               <div class="other__card-content">
                 <h3 class="other__card-title" data-i18n="nav.canyon">Canyon</h3>
-                <p class="other__card-desc" data-i18n="cards.canyonDesc">
-                  A deep, narrow valley with steep sides
-                </p>
+                <p class="other__card-desc" data-i18n="cards.canyonDesc"></p>
               </div>
             </a>
-
             <a href="peninsula.html" class="other__card">
               <img
                 src="images/peninsula-2.jpg"
-                alt="Rocky coastal peninsula"
+                alt="Peninsula"
                 loading="lazy"
               />
               <div class="other__card-content">
                 <h3 class="other__card-title" data-i18n="nav.peninsula">
                   Peninsula
                 </h3>
-                <p class="other__card-desc" data-i18n="cards.peninsulaDesc">
-                  A landform that extends from a mainland and is surrounded by
-                  water on most
-                </p>
+                <p class="other__card-desc" data-i18n="cards.peninsulaDesc"></p>
               </div>
             </a>
           </div>
         </div>
       </section>
     </main>
-
-    <footer class="footer">
-      <div class="container">
-        <p data-i18n="common.copyright">© Copy Right. All rights reserved.</p>
-      </div>
-    </footer>
   </body>
 </html>
