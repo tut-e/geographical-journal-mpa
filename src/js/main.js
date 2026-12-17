@@ -21,6 +21,17 @@ const NAV_ITEMS = [
   { id: "bay", href: "bay.html", key: "nav.bay", label: "Bay" },
 ];
 
+// ID YouTube-видео в высоком качестве для каждой страницы (4K nature documentaries)
+const PAGE_VIDEOS = {
+  hill: "LXb3EKWsInQ", // Природа и зеленые холмы (4K)
+  volcano: "C3L6c6fG4bA", // Извержение вулкана в Исландии
+  peninsula: "P2A_P6Z_nE8", // Побережье и полуострова с дрона
+  desert: "hVvEISFw9w0", // Дюны пустыни Сахара
+  mountain: "JkaxUblCGz0", // Альпийские вершины (Our Planet)
+  canyon: "8Z1eMy2FoX4", // Гранд-Каньон с высоты птичьего полета
+  bay: "ysz5S6PUM-U", // Изумрудные заливы и бухты
+};
+
 function renderLayout() {
   const currentPage = document.body.dataset.page || "hill";
   const navLinks = NAV_ITEMS.map(
@@ -74,20 +85,32 @@ function renderLayout() {
         <p data-i18n="common.copyright">© Copy Right. All rights reserved.</p>
       </div>
     </footer>
+
+    <div class="video-modal" data-video-modal aria-hidden="true">
+      <div class="video-modal__box">
+        <button class="video-modal__close" type="button" aria-label="Close video" data-video-close>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <iframe class="video-modal__frame" data-video-frame src="" title="Landscape video" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+    </div>
   `;
 
   document.body.insertAdjacentHTML("afterbegin", headerHTML);
   document.body.insertAdjacentHTML("beforeend", footerHTML);
 }
 
-// Сразу применяем тему до отрисовки DOM, чтобы не было мигания белого экрана при переходе между страницами
+// Сразу применяем тему до отрисовки DOM
 const savedTheme = localStorage.getItem("geo-theme") || "light";
 document.documentElement.setAttribute("data-theme", savedTheme);
 
 document.addEventListener("DOMContentLoaded", () => {
   renderLayout();
 
-  // 1. Переключение темы (Light / Dark)
+  // 1. Тема (Light / Dark)
   const themeBtn = document.querySelector("[data-theme-toggle]");
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
@@ -98,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Переключение языка (EN / RU)
+  // 2. Язык (EN / RU)
   const langBtn = document.querySelector("[data-lang-toggle]");
   let currentLang = localStorage.getItem("geo-lang") || "en";
 
@@ -134,10 +157,46 @@ document.addEventListener("DOMContentLoaded", () => {
       nav.classList.toggle("is-open");
     });
 
-    // Закрываем меню при клике вне его области
     document.addEventListener("click", (e) => {
       if (!nav.contains(e.target) && !burger.contains(e.target)) {
         nav.classList.remove("is-open");
+      }
+    });
+  }
+
+  // 4. Модальное окно с видеоплеером
+  const mediaTrigger = document.querySelector(".geo-type__media");
+  const modal = document.querySelector("[data-video-modal]");
+  const frame = document.querySelector("[data-video-frame]");
+  const closeBtn = document.querySelector("[data-video-close]");
+
+  const openModal = () => {
+    if (!modal || !frame) return;
+    const currentPage = document.body.dataset.page || "hill";
+    const videoId = PAGE_VIDEOS[currentPage] || PAGE_VIDEOS.hill;
+    frame.src = `https://youtube.com/${videoId}?autoplay=1&rel=0`;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeModal = () => {
+    if (!modal || !frame) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    frame.src = ""; // Останавливаем воспроизведение при закрытии
+    document.body.style.overflow = "";
+  };
+
+  if (mediaTrigger && modal) {
+    mediaTrigger.addEventListener("click", openModal);
+    closeBtn?.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) {
+        closeModal();
       }
     });
   }
