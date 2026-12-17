@@ -1,0 +1,45 @@
+@use "../base/vars" as *;
+@use "../base/mixins" as *;
+
+.hero {
+  padding: 72px 0 64px;
+  text-align: center;
+
+  @include tablet {
+    padding: 56px 0 48px;
+  }
+
+  @include mobile {
+    padding: 40px 0 36px;
+  }
+
+  &__title {
+    max-width: 760px;
+    margin: 0 auto 24px;
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+
+    @include tablet {
+      font-size: 52px;
+    }
+
+    @include mobile {
+      font-size: 38px;
+      margin-bottom: 18px;
+    }
+  }
+
+  &__desc {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+
+    @include mobile {
+      font-size: 14px;
+    }
+  }
+}

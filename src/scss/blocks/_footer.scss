@@ -1,0 +1,8 @@
+@use "../base/vars" as *;
+
+.footer {
+  padding: 32px 0 48px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
